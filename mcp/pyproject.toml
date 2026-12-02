@@ -1,6 +1,6 @@
 [project]
 name = "marketdata-mcp-server"
-version = "0.3.1"
+version = "0.3.2"
 description = "Market Data MCP Server - stocks, forex, crypto, commodities & more via Model Context Protocol"
 requires-python = ">=3.13"
 license = {text = "MIT"}
@@ -10,12 +10,13 @@ dependencies = [
     "click",
     "cryptography>=42.0.0",
     "loguru>=0.7.3",
-    "mcp>=1.12.3",
+    "mcp>=1.12.3,<2",
     "pyjwt>=2.8.0",
     "python-dotenv>=1.1.1",
 ]
 
 [project.scripts]
+marketdata-mcp = "av_mcp.main:serve"
 marketdata-mcp-server = "av_mcp.main:serve"
 
 [build-system]

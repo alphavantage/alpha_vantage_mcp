@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Implemented the `return_full_data` parameter for all tools to opt into complete responses without preview truncation.
 - Updated the `return_full_data` docstring and preview note wording to recommend default full-data responses for capable clients.
 
+### Fixed
+- Fixed the published `marketdata-mcp-server` package: the wheel now exposes both the `marketdata-mcp` and `marketdata-mcp-server` console scripts, and the `mcp` dependency is bounded to `>=1.12.3,<2` so fresh installs stay on the 1.x line.
+
 ## [0.3.2] - 2026-02-27
 
 ### Added

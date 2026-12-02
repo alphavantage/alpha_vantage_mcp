@@ -517,7 +517,7 @@ requires-dist = [
 
 [[package]]
 name = "marketdata-mcp-server"
-version = "0.3.1"
+version = "0.3.2"
 source = { editable = "mcp" }
 dependencies = [
     { name = "alphavantage-core" },
@@ -544,7 +544,7 @@ requires-dist = [
     { name = "click" },
     { name = "cryptography", specifier = ">=42.0.0" },
     { name = "loguru", specifier = ">=0.7.3" },
-    { name = "mcp", specifier = ">=1.12.3" },
+    { name = "mcp", specifier = ">=1.12.3,<2" },
     { name = "pyjwt", specifier = ">=2.8.0" },
     { name = "python-dotenv", specifier = ">=1.1.1" },
 ]
