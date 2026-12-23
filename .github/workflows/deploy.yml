@@ -76,6 +76,12 @@ jobs:
         run: sam build
 
       - name: Deploy to AWS
+        env:
+          # Optional S3 bucket for SAM deployment artifacts, configured as a
+          # GitHub Environment variable (Settings > Environments > prod > SAM_S3_BUCKET).
+          # When set, skips SAM's managed-stack bucket lookup (--no-resolve-s3);
+          # when empty, samconfig.toml's resolve_s3 behavior is unchanged.
+          SAM_S3_BUCKET: ${{ vars.SAM_S3_BUCKET }}
         run: |
           PARAM_OVERRIDES=""
           [ -n "$DOMAIN_NAME" ] && PARAM_OVERRIDES="$PARAM_OVERRIDES DomainName=$DOMAIN_NAME"
@@ -88,10 +94,14 @@ jobs:
           [ -n "$S3_INGEST_SECRET" ] && PARAM_OVERRIDES="$PARAM_OVERRIDES S3IngestSecret=$S3_INGEST_SECRET"
           [ -n "$ANALYTICS_LOGS_BUCKET" ] && PARAM_OVERRIDES="$PARAM_OVERRIDES AnalyticsLogsBucket=$ANALYTICS_LOGS_BUCKET"
           [ -n "$S3_INGEST_ROLE_NAME" ] && PARAM_OVERRIDES="$PARAM_OVERRIDES S3IngestRoleName=$S3_INGEST_ROLE_NAME"
+          S3_ARGS=""
+          if [ -n "$SAM_S3_BUCKET" ]; then
+            S3_ARGS="--no-resolve-s3 --s3-bucket $SAM_S3_BUCKET"
+          fi
           if [ -n "$PARAM_OVERRIDES" ]; then
-            sam deploy --no-confirm-changeset --no-fail-on-empty-changeset --parameter-overrides $PARAM_OVERRIDES
+            sam deploy --no-confirm-changeset --no-fail-on-empty-changeset --parameter-overrides $PARAM_OVERRIDES $S3_ARGS
           else
-            sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
+            sam deploy --no-confirm-changeset --no-fail-on-empty-changeset $S3_ARGS
           fi
 
       - name: Invalidate CloudFront cache
