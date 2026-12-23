@@ -39,6 +39,16 @@ ALLOWED_REDIRECT_HOSTS = {
     "chatgpt.com",  # ChatGPT connector callback (per-connector path)
     "chat.openai.com",
     "gptcloud.arc53.com",  # DocsGPT cloud MCP connector (/api/mcp_server/callback)
+    # Perplexity connectors (/rest/connections/oauth_callback), from
+    # https://www.perplexity.ai/.well-known/mcp-client.json
+    "www.perplexity.ai",
+    "www.perplexity.com",
+    "enterprise.perplexity.ai",
+    "enterprise.perplexity.com",
+    "staging.perplexity.ai",
+    "staging.perplexity.com",
+    "testing.perplexity.ai",
+    "testing.perplexity.com",
 }
 # Base domains whose apex and any subdomain are allowed (https only).
 # mcp-use (Manufact) owns *.manufact.com: cloud connector, inspector, and
