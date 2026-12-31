@@ -39,6 +39,7 @@ ALLOWED_REDIRECT_HOSTS = {
     "chatgpt.com",  # ChatGPT connector callback (per-connector path)
     "chat.openai.com",
     "gptcloud.arc53.com",  # DocsGPT cloud MCP connector (/api/mcp_server/callback)
+    "automatio.ai",  # Automatio MCP connections (/api/integrations/mcp/oauth/callback/...)
     # Perplexity connectors (/rest/connections/oauth_callback), from
     # https://www.perplexity.ai/.well-known/mcp-client.json
     "www.perplexity.ai",
