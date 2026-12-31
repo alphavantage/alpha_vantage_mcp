@@ -280,6 +280,23 @@ hermes mcp test alphavantage
 </details>
 
 <details>
+<summary><b>Install in Automatio</b></summary>
+
+#### Automatio Remote Server Connection (Recommended, OAuth)
+
+1. In [Automatio](https://automatio.ai/docs/integrations#other-mcp-servers), open **Integrations** → **MCP** and click **Add by URL**
+2. **Name**: Alpha Vantage
+3. **URL**: `https://mcp.alphavantage.co/mcp`
+4. Keep **Sign in with the provider (OAuth)** and click **Save and continue**
+5. Enter and authorize your Alpha Vantage API key on the page that opens
+
+#### Automatio Remote Server Connection (API key)
+
+Choose **API key or token** in step 4 instead, paste your Alpha Vantage API key and click **Save and continue**.
+
+</details>
+
+<details>
 <summary><b>Configure in OpenAI Agent Builder</b></summary>
 
 **Requirements:**
